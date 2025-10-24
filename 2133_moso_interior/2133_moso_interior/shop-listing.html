@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="">
+        <meta name="author" content="Tooplate">
+        <title>Moso Interior - Product Listing Page</title>
+
+        <!-- CSS FILES -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100;300;400;600;700&display=swap" rel="stylesheet">
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/bootstrap-icons.css" rel="stylesheet">
+        <link href="css/owl.carousel.min.css" rel="stylesheet">
+        <link href="css/tooplate-moso-interior.css" rel="stylesheet">
+        
+        <style>
+            .debug-info {
+                background: #f8f9fa;
+                border: 1px solid #dee2e6;
+                border-radius: 5px;
+                padding: 10px;
+                margin: 10px 0;
+                font-size: 12px;
+                display: none;
+            }
+            .product-image {
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+            }
+            .filter-section {
+                background: #f8f9fa;
+                padding: 20px;
+                border-radius: 10px;
+                height: fit-content;
+                position: sticky;
+                top: 20px;
+            }
+            .active-filters {
+                background: #e9ecef;
+                padding: 10px;
+                border-radius: 5px;
+                margin-bottom: 15px;
+            }
+            .filter-tag {
+                background: #007bff;
+                color: white;
+                padding: 2px 8px;
+                border-radius: 12px;
+                font-size: 12px;
+                margin: 2px;
+                display: inline-block;
+            }
+            .wishlist-heart {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .wishlist-heart:hover {
+                transform: scale(1.2);
+            }
+            .save-bookmark {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .save-bookmark:hover {
+                transform: scale(1.2);
+                color: #ffc107 !important;
+            }
+            .wishlist-badge {
+                position: absolute;
+                top: -5px;
+                right: -5px;
+                background: #dc3545;
+                color: white;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .saved-badge {
+                position: absolute;
+                top: -5px;
+                right: -5px;
+                background: #ffc107;
+                color: black;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .shop-icon {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .shop-icon:hover {
+                transform: scale(1.1);
+            }
+            .alert-notification {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 9999;
+                min-width: 300px;
+            }
+        </style>
+    </head>
+    
+    <body class="shop-listing-page">
+
+        <nav class="navbar navbar-expand-lg bg-light fixed-top shadow-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Moso <span class="tooplate-red">Inter</span><span class="tooplate-green">ior</span></a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="index.html#section_1">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="index.html#section_2">About</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle click-scroll" href="index.html#section_3" id="navbarLightDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                            <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="navbarLightDropdownMenuLink">
+                                <li><a class="dropdown-item active" href="shop-listing.html">Shop Listing</a></li>
+                                <li><a class="dropdown-item" href="shop-detail.html">Shop Detail</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="index.html#section_4">Reviews</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="index.html#section_5">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="wishlist.html">
+                                <i class="bi bi-heart-fill text-danger"></i>
+                                <span id="wishlistCount" class="wishlist-badge">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="saved-items.html">
+                                <i class="bi bi-bookmark-fill text-warning"></i>
+                                <span id="savedCount" class="saved-badge">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <header class="site-header d-flex justify-content-center align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12 col-12">
+                            <h1 class="text-white">Shop Listing</h1>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="shop-section section-padding">
+                <div class="container">
+                    <div class="row">
+                        <!-- قسم الفلترة -->
+                        <div class="col-lg-4 col-md-5 col-12 me-auto mb-5">
+                            <div class="filter-section">
+                                <h4 class="mb-4">Filters</h4>
+                                
+                                <!-- الفلتر النشط -->
+                                <div id="activeFilters" class="active-filters" style="display: none;">
+                                    <strong>Active Filters:</strong>
+                                    <div id="filterTags"></div>
+                                </div>
+
+                                <!-- فلترة الفئة -->
+                                <div class="mb-4">
+                                    <h6 class="filter-form-small-title">Category</h6>
+                                    <select name="category" class="form-select form-control" id="categoryFilter">
+                                        <option value="all" selected>All Categories</option>
+                                        <option value="Bathroom">Bathroom</option>
+                                        <option value="Dining">Dining</option>
+                                        <option value="Living Room">Living Room</option>
+                                        <option value="Children Bedroom">Children Bedroom</option>
+                                        <option value="Kitchen">Kitchen</option>
+                                    </select>
+                                </div>
+
+                                <!-- فلترة السعر -->
+                                <div class="mb-4">
+                                    <h6 class="filter-form-small-title">Price Range</h6>
+                                    <div class="form-check">
+                                        <input name="price-range" type="radio" class="form-check-input price-filter" value="all" id="priceAll" checked>
+                                        <label class="form-check-label" for="priceAll">All Prices</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input name="price-range" type="radio" class="form-check-input price-filter" value="0-1000" id="priceUnder1000">
+                                        <label class="form-check-label" for="priceUnder1000">Under $1,000</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input name="price-range" type="radio" class="form-check-input price-filter" value="1000-4900" id="price1000to4900">
+                                        <label class="form-check-label" for="price1000to4900">$1,000 - $4,900</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input name="price-range" type="radio" class="form-check-input price-filter" value="5000-9900" id="price5000to9900">
+                                        <label class="form-check-label" for="price5000to9900">$5,000 - $9,900</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input name="price-range" type="radio" class="form-check-input price-filter" value="10000-30000" id="price10000to30000">
+                                        <label class="form-check-label" for="price10000to30000">$10,000 - $30,000</label>
+                                    </div>
+                                </div>
+
+                                <!-- أزرار التحكم -->
+                                <div class="mt-4">
+                                    <button type="button" id="applyFilters" class="btn btn-primary w-100">Apply Filters</button>
+                                    <button type="button" id="resetFilters" class="btn btn-outline-secondary w-100 mt-2">Reset All Filters</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- قسم المنتجات -->
+                        <div class="col-lg-7 col-md-6 col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div>
+                                    <h2>Products</h2>
+                                    <p class="mb-0"><strong id="products-count">0</strong> items are currently available</p>
+                                </div>
+                                <div>
+                                    <a href="saved-items.html" class="btn btn-outline-warning btn-sm me-2">
+                                        <i class="bi bi-bookmark-fill"></i> Saved Items
+                                    </a>
+                                    <button id="debugToggle" class="btn btn-sm btn-outline-info">Debug Info</button>
+                                    <button id="refreshProducts" class="btn btn-sm btn-outline-success">
+                                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- معلومات التصحيح -->
+                            <div id="debugInfo" class="debug-info">
+                                <strong>Debug Information:</strong>
+                                <div id="debugContent"></div>
+                            </div>
+
+                            <!-- حاوية المنتجات -->
+                            <div id="products-container">
+                                <div class="text-center py-5">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading products...</span>
+                                    </div>
+                                    <p class="mt-2">Loading products from database...</p>
+                                </div>
+                            </div>
+
+                            <!-- التصفح -->
+                            <nav aria-label="Page navigation example">
+                                <ul class="pagination justify-content-center">
+                                    <li class="page-item">
+                                        <a class="page-link" href="#" aria-label="Previous">
+                                            <span aria-hidden="true">&laquo;</span>
+                                        </a>
+                                    </li>
+                                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">4</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">5</a></li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="#" aria-label="Next">
+                                            <span aria-hidden="true">&raquo;</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#36363e" fill-opacity="1" d="M0,96L40,117.3C80,139,160,181,240,186.7C320,192,400,160,480,149.3C560,139,640,149,720,176C800,203,880,245,960,250.7C1040,256,1120,224,1200,229.3C1280,235,1360,277,1400,298.7L1440,320L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z"></path></svg>
+        </main>
+
+        <footer class="site-footer section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-5 col-12 mb-3">
+                        <h3><a href="index.html" class="custom-link mb-1">Moso Interior</a></h3>
+                        <p class="text-white">Since 1986, We crafted interior products for better spaces</p>
+                        <p class="text-white"><a href="https://www.tooplate.com" target="_parent">Web Design: Tooplate</a></p>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-12 ms-lg-auto mb-3">
+                        <h3 class="text-white mb-3">Store</h3>
+                        <p class="text-white mt-2">
+                            <i class="bi-geo-alt"></i>
+                            Berlin, Germany
+                        </p>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-12 mb-3">
+                        <h3 class="text-white mb-3">Contact Info</h3>
+                        <p class="text-white mb-1">
+                            <i class="bi-telephone me-1"></i>
+                            <a href="tel: 090-080-0760" class="text-white">090-080-0760</a>
+                        </p>
+                        <p class="text-white mb-0">
+                            <i class="bi-envelope me-1"></i>
+                            <a href="mailto:info@company.com" class="text-white">info@company.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- JAVASCRIPT FILES -->
+        <script src="js/jquery.min.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+        <script src="js/click-scroll.js"></script>
+        <script src="js/jquery.backstretch.min.js"></script>
+        <script src="js/owl.carousel.min.js"></script>
+        <script src="js/custom.js"></script>
+
+        <script>
+        // نظام إدارة المفضلة - الإصدار المصحح
+        const WishlistManager = {
+            // الحصول على المفضلة من localStorage
+            getWishlist: function() {
+                const wishlist = localStorage.getItem('moso_wishlist');
+                return wishlist ? JSON.parse(wishlist) : [];
+            },
+
+            // حفظ المفضلة في localStorage
+            saveWishlist: function(wishlist) {
+                localStorage.setItem('moso_wishlist', JSON.stringify(wishlist));
+                this.updateWishlistCount();
+            },
+
+            // إضافة منتج إلى المفضلة
+            addToWishlist: function(productId) {
+                const wishlist = this.getWishlist();
+                // تحويل productId إلى رقم للتأكد من المقارنة الصحيحة
+                const numericProductId = parseInt(productId);
+                
+                if (!wishlist.includes(numericProductId)) {
+                    wishlist.push(numericProductId);
+                    this.saveWishlist(wishlist);
+                    this.showNotification('تم إضافة المنتج إلى المفضلة!', 'success');
+                    this.updateProductHeartIcon(productId, true);
+                    console.log('تمت الإضافة إلى المفضلة:', numericProductId);
+                    return true;
+                }
+                return false;
+            },
+
+            // إزالة منتج من المفضلة
+            removeFromWishlist: function(productId) {
+                const wishlist = this.getWishlist();
+                const numericProductId = parseInt(productId);
+                const index = wishlist.indexOf(numericProductId);
+                if (index > -1) {
+                    wishlist.splice(index, 1);
+                    this.saveWishlist(wishlist);
+                    this.showNotification('تم إزالة المنتج من المفضلة!', 'info');
+                    this.updateProductHeartIcon(productId, false);
+                    console.log('تمت الإزالة من المفضلة:', numericProductId);
+                    return true;
+                }
+                return false;
+            },
+
+            // التحقق إذا كان المنتج في المفضلة
+            isInWishlist: function(productId) {
+                const wishlist = this.getWishlist();
+                const numericProductId = parseInt(productId);
+                return wishlist.includes(numericProductId);
+            },
+
+            // تبديل حالة المفضلة
+            toggleWishlist: function(productId) {
+                console.log('تبديل المفضلة للمنتج:', productId);
+                if (this.isInWishlist(productId)) {
+                    this.removeFromWishlist(productId);
+                } else {
+                    this.addToWishlist(productId);
+                }
+            },
+
+            // تحديث عداد المفضلة في الشريط العلوي
+            updateWishlistCount: function() {
+                const wishlist = this.getWishlist();
+                $('#wishlistCount').text(wishlist.length);
+            },
+
+            // تحديث أيقونة القلب للمنتج
+            updateProductHeartIcon: function(productId, isInWishlist) {
+                const heartIcon = $(`.wishlist-heart[data-product-id="${productId}"]`);
+                if (heartIcon.length) {
+                    if (isInWishlist) {
+                        heartIcon.removeClass('bi-heart').addClass('bi-heart-fill text-danger');
+                        console.log('تم تحديث الأيقونة: مملوء - المنتج:', productId);
+                    } else {
+                        heartIcon.removeClass('bi-heart-fill text-danger').addClass('bi-heart');
+                        console.log('تم تحديث الأيقونة: فارغ - المنتج:', productId);
+                    }
+                } else {
+                    console.log('لم يتم العثور على الأيقونة للمنتج:', productId);
+                }
+            },
+
+            // عرض إشعار
+            showNotification: function(message, type) {
+                const alertClass = type === 'success' ? 'alert-success' : 'alert-info';
+                
+                // إزالة أي إشعارات سابقة
+                $('.alert-notification').remove();
+                
+                const notification = $(`
+                    <div class="alert ${alertClass} alert-dismissible fade show alert-notification" role="alert">
+                        <i class="bi ${type === 'success' ? 'bi-check-circle' : 'bi-info-circle'} me-2"></i>
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `);
+                
+                $('body').append(notification);
+                
+                // إخفاء الإشعار تلقائياً بعد 3 ثواني
+                setTimeout(() => {
+                    notification.alert('close');
+                }, 3000);
+            },
+
+            // تحديث جميع أيقونات القلوب
+            updateAllHeartIcons: function() {
+                $('.wishlist-heart').each(function() {
+                    const productId = $(this).data('product-id');
+                    if (WishlistManager.isInWishlist(productId)) {
+                        $(this).removeClass('bi-heart').addClass('bi-heart-fill text-danger');
+                    } else {
+                        $(this).removeClass('bi-heart-fill text-danger').addClass('bi-heart');
+                    }
+                });
+            },
+
+            // تهيئة النظام
+            init: function() {
+                this.updateWishlistCount();
+                this.updateAllHeartIcons();
+            }
+        };
+
+        // نظام إدارة الحفظ لوقت لاحق
+        const SaveForLaterManager = {
+            // الحصول على قائمة الحفظ من localStorage
+            getSavedItems: function() {
+                const saved = localStorage.getItem('moso_saved_items');
+                return saved ? JSON.parse(saved) : [];
+            },
+
+            // حفظ القائمة في localStorage
+            saveItems: function(items) {
+                localStorage.setItem('moso_saved_items', JSON.stringify(items));
+                this.updateSavedCount();
+            },
+
+            // تحديث عداد المحفوظات في الشريط العلوي
+            updateSavedCount: function() {
+                const savedItems = this.getSavedItems();
+                $('#savedCount').text(savedItems.length);
+            },
+
+            // إضافة منتج إلى قائمة الحفظ
+            addToSaved: function(productId) {
+                const savedItems = this.getSavedItems();
+                const numericProductId = parseInt(productId);
+                
+                if (!savedItems.includes(numericProductId)) {
+                    savedItems.push(numericProductId);
+                    this.saveItems(savedItems);
+                    this.showNotification('تم حفظ المنتج لوقت لاحق!', 'success');
+                    this.updateBookmarkIcon(productId, true);
+                    console.log('تمت الإضافة إلى الحفظ:', numericProductId);
+                    return true;
+                } else {
+                    this.showNotification('المنتج محفوظ مسبقاً!', 'info');
+                    return false;
+                }
+            },
+
+            // إزالة منتج من قائمة الحفظ
+            removeFromSaved: function(productId) {
+                const savedItems = this.getSavedItems();
+                const numericProductId = parseInt(productId);
+                const index = savedItems.indexOf(numericProductId);
+                if (index > -1) {
+                    savedItems.splice(index, 1);
+                    this.saveItems(savedItems);
+                    this.showNotification('تم إزالة المنتج من القائمة!', 'info');
+                    this.updateBookmarkIcon(productId, false);
+                    console.log('تمت الإزالة من الحفظ:', numericProductId);
+                    return true;
+                }
+                return false;
+            },
+
+            // التحقق إذا كان المنتج محفوظاً
+            isSaved: function(productId) {
+                const savedItems = this.getSavedItems();
+                const numericProductId = parseInt(productId);
+                return savedItems.includes(numericProductId);
+            },
+
+            // تبديل حالة الحفظ
+            toggleSave: function(productId) {
+                console.log('تبديل الحفظ للمنتج:', productId);
+                if (this.isSaved(productId)) {
+                    this.removeFromSaved(productId);
+                } else {
+                    this.addToSaved(productId);
+                }
+            },
+
+            // تحديث أيقونة الإشارة المرجعية
+            updateBookmarkIcon: function(productId, isSaved) {
+                const bookmarkIcon = $(`.save-bookmark[data-product-id="${productId}"]`);
+                if (bookmarkIcon.length) {
+                    if (isSaved) {
+                        bookmarkIcon.removeClass('bi-bookmark').addClass('bi-bookmark-fill text-warning');
+                        console.log('تم تحديث الأيقونة: مملوء - المنتج:', productId);
+                    } else {
+                        bookmarkIcon.removeClass('bi-bookmark-fill text-warning').addClass('bi-bookmark');
+                        console.log('تم تحديث الأيقونة: فارغ - المنتج:', productId);
+                    }
+                } else {
+                    console.log('لم يتم العثور على أيقونة الإشارة المرجعية للمنتج:', productId);
+                }
+            },
+
+            // تحديث جميع أيقونات الإشارات المرجعية
+            updateAllBookmarkIcons: function() {
+                $('.save-bookmark').each(function() {
+                    const productId = $(this).data('product-id');
+                    if (SaveForLaterManager.isSaved(productId)) {
+                        $(this).removeClass('bi-bookmark').addClass('bi-bookmark-fill text-warning');
+                    } else {
+                        $(this).removeClass('bi-bookmark-fill text-warning').addClass('bi-bookmark');
+                    }
+                });
+            },
+
+            // عرض إشعار
+            showNotification: function(message, type) {
+                const alertClass = type === 'success' ? 'alert-success' : 
+                                 type === 'info' ? 'alert-info' : 'alert-warning';
+                
+                $('.alert-notification').remove();
+                
+                const notification = $(`
+                    <div class="alert ${alertClass} alert-dismissible fade show alert-notification" role="alert">
+                        <i class="bi ${type === 'success' ? 'bi-check-circle' : 'bi-info-circle'} me-2"></i>
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `);
+                
+                $('body').append(notification);
+                
+                setTimeout(() => {
+                    notification.alert('close');
+                }, 3000);
+            },
+
+            // تهيئة النظام
+            init: function() {
+                this.updateSavedCount();
+                this.updateAllBookmarkIcons();
+            }
+        };
+
+        // الكود الرئيسي للصفحة
+        $(document).ready(function() {
+            const API_BASE = 'http://localhost:8000/api';
+            
+            // تهيئة نظام المفضلة
+            WishlistManager.init();
+            
+            // تهيئة نظام الحفظ لوقت لاحق
+            SaveForLaterManager.init();
+
+            // تبديل معلومات التصحيح
+            $('#debugToggle').click(function() {
+                $('#debugInfo').toggle();
+            });
+
+            // تحديث المنتجات
+            $('#refreshProducts').click(function() {
+                loadProductsWithFilters();
+            });
+
+            // تطبيق الفلترة
+            $('#applyFilters').click(function() {
+                loadProductsWithFilters();
+            });
+
+            // فلترة تلقائية عند تغيير الفئة
+            $('#categoryFilter').change(function() {
+                loadProductsWithFilters();
+            });
+
+            // فلترة تلقائية عند تغيير السعر
+            $('.price-filter').change(function() {
+                loadProductsWithFilters();
+            });
+
+            // إعادة تعيين الفلترة
+            $('#resetFilters').click(function() {
+                $('#categoryFilter').val('all');
+                $('#priceAll').prop('checked', true);
+                loadProductsWithFilters();
+                showDebug('تم إعادة تعيين جميع الفلاتر');
+            });
+
+            // دالة تحميل المنتجات مع الفلترة
+            function loadProductsWithFilters() {
+                const categoryFilter = $('#categoryFilter').val();
+                const priceRange = $('input[name="price-range"]:checked').val();
+                
+                showDebug(`جاري تطبيق الفلترة - الفئة: ${categoryFilter}, السعر: ${priceRange}`);
+                
+                // إظهار حالة التحميل
+                $('#products-container').html(`
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading products...</span>
+                        </div>
+                        <p class="mt-2">Loading products from database...</p>
+                    </div>
+                `);
+
+                // بناء رابط API مع البارامترات
+                let apiUrl = `${API_BASE}/products`;
+                const params = new URLSearchParams();
+                
+                if (categoryFilter && categoryFilter !== 'all') {
+                    params.append('category', categoryFilter);
+                }
+                
+                if (priceRange && priceRange !== 'all') {
+                    const [minPrice, maxPrice] = priceRange.split('-').map(Number);
+                    params.append('min_price', minPrice);
+                    params.append('max_price', maxPrice);
+                }
+                
+                if (params.toString()) {
+                    apiUrl += '?' + params.toString();
+                }
+                
+                showDebug(`رابط API: ${apiUrl}`);
+                
+                $.ajax({
+                    url: apiUrl,
+                    method: 'GET',
+                    success: function(response) {
+                        showDebug('تم استلام الاستجابة من API بنجاح');
+                        
+                        if (response.status) {
+                            showDebug(`تم تحميل ${response.data.length} منتج من قاعدة البيانات`);
+                            displayProducts(response.data);
+                            updateActiveFilters(categoryFilter, priceRange);
+                        } else {
+                            showDebug(`خطأ في API: ${response.message}`);
+                            $('#products-container').html(`
+                                <div class="col-12 text-center">
+                                    <div class="alert alert-danger">
+                                        <h5>API Error</h5>
+                                        <p>${response.message}</p>
+                                    </div>
+                                </div>
+                            `);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching products:', error);
+                        showDebug(`فشل الاتصال بالخادم: ${error}`);
+                        $('#products-container').html(`
+                            <div class="col-12 text-center">
+                                <div class="alert alert-danger">
+                                    <h5>Connection Error</h5>
+                                    <p>Cannot connect to the server. Please make sure:</p>
+                                    <ul class="text-start">
+                                        <li>Laravel server is running on http://localhost:8000</li>
+                                        <li>API route exists: /api/products</li>
+                                        <li>CORS is properly configured</li>
+                                    </ul>
+                                    <button class="btn btn-primary mt-2" onclick="location.reload()">Retry Connection</button>
+                                </div>
+                            </div>
+                        `);
+                    }
+                });
+            }
+
+            // دالة عرض المنتجات
+            function displayProducts(products) {
+                let html = '';
+                
+                if (products.length === 0) {
+                    html = `
+                        <div class="col-12 text-center">
+                            <div class="alert alert-warning">
+                                <i class="bi bi-search display-4 d-block mb-3"></i>
+                                <h4>No Products Found</h4>
+                                <p>No products match your current filters in the database.</p>
+                                <div class="mt-3">
+                                    <button class="btn btn-primary me-2" onclick="$('#resetFilters').click()">
+                                        Reset Filters
+                                    </button>
+                                    <a href="dashboard.html" class="btn btn-outline-primary">
+                                        <i class="bi bi-plus-circle"></i> Add Products
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html = '<div class="row">';
+                    products.forEach(product => {
+                        const isInWishlist = WishlistManager.isInWishlist(product.id);
+                        const isSaved = SaveForLaterManager.isSaved(product.id);
+                        
+                        const heartIcon = isInWishlist ? 'bi-heart-fill text-danger' : 'bi-heart';
+                        const bookmarkIcon = isSaved ? 'bi-bookmark-fill text-warning' : 'bi-bookmark';
+                        
+                        const imageUrl = product.image_url || 
+                                       (product.image ? `http://localhost:8000/storage/${product.image}` : 
+                                       'images/shop/default-product.jpg');
+                        
+                        html += `
+                        <div class="col-lg-6 col-12 mb-4">
+                            <div class="shop-thumb">
+                                <div class="shop-image-wrap">
+                                    <a href="shop-detail.html?id=${product.id}">
+                                        <img src="${imageUrl}" 
+                                             class="shop-image img-fluid product-image" 
+                                             alt="${product.title}"
+                                             onerror="this.src='images/shop/default-product.jpg'">
+                                    </a>
+                                    <div class="shop-icons-wrap">
+                                        <div class="shop-icons d-flex flex-column align-items-center">
+                                            <a href="#" class="shop-icon wishlist-heart ${heartIcon}" 
+                                               data-product-id="${product.id}"
+                                               onclick="event.preventDefault(); WishlistManager.toggleWishlist(${product.id});">
+                                            </a>
+                                            <a href="#" class="shop-icon save-bookmark ${bookmarkIcon}" 
+                                               data-product-id="${product.id}"
+                                               onclick="event.preventDefault(); SaveForLaterManager.toggleSave(${product.id});">
+                                            </a>
+                                        </div>
+                                        <p class="shop-pricing mb-0 mt-3">
+                                            <span class="badge custom-badge">$${product.price}</span>
+                                        </p>
+                                    </div>
+                                    <div class="shop-btn-wrap">
+                                        <a href="shop-detail.html?id=${product.id}" class="shop-btn custom-btn btn d-flex align-items-center">
+                                            <i class="bi bi-eye me-2"></i> View Details
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="shop-body">
+                                    <h4>${product.title}</h4>
+                                    <p class="text-muted mb-0">
+                                        <i class="bi bi-tag me-1"></i>${product.category || 'General'}
+                                    </p>
+                                    ${product.description ? `<p class="mt-2 small text-muted">${product.description}</p>` : ''}
+                                    <div class="mt-2">
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar me-1"></i>
+                                            Added: ${new Date(product.created_at).toLocaleDateString()}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        `;
+                    });
+                    html += '</div>';
+                }
+                
+                $('#products-container').html(html);
+                $('#products-count').text(products.length);
+                showDebug(`تم عرض ${products.length} منتج من قاعدة البيانات`);
+                
+                // تحديث أيقونات القلوب والإشارات المرجعية بعد تحميل المنتجات
+                setTimeout(() => {
+                    WishlistManager.updateAllHeartIcons();
+                    SaveForLaterManager.updateAllBookmarkIcons();
+                }, 100);
+            }
+
+            // تحديث الفلتر النشط
+            function updateActiveFilters(category = 'all', priceRange = 'all') {
+                const activeFilters = $('#activeFilters');
+                const filterTags = $('#filterTags');
+                filterTags.empty();
+                
+                let hasActiveFilters = false;
+                
+                if (category !== 'all') {
+                    filterTags.append(`<span class="filter-tag">Category: ${category}</span>`);
+                    hasActiveFilters = true;
+                }
+                
+                if (priceRange !== 'all') {
+                    const [minPrice, maxPrice] = priceRange.split('-');
+                    filterTags.append(`<span class="filter-tag">Price: $${minPrice} - $${maxPrice}</span>`);
+                    hasActiveFilters = true;
+                }
+                
+                if (hasActiveFilters) {
+                    activeFilters.show();
+                } else {
+                    activeFilters.hide();
+                }
+            }
+
+            // دالة عرض معلومات التصحيح
+            function showDebug(message) {
+                const timestamp = new Date().toLocaleTimeString();
+                $('#debugContent').prepend(`<div>${timestamp}: ${message}</div>`);
+            }
+
+            // تحميل المنتجات عند فتح الصفحة
+            loadProductsWithFilters();
+        });
+        </script>
+    </body>
+</html>

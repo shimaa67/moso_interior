@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - إدارة المنتجات</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            height: 100vh;
+            position: fixed;
+            width: 250px;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 12px 20px;
+            margin: 5px 0;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .sidebar .nav-link i {
+            margin-left: 10px;
+        }
+        
+        .main-content {
+            margin-right: 250px;
+            transition: all 0.3s;
+            min-height: 100vh;
+        }
+        
+        .navbar-custom {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .stats-card-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .stats-card-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .btn-primary-custom {
+            background: var(--accent-color);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            color: white;
+        }
+        
+        .btn-primary-custom:hover {
+            background: #2980b9;
+            color: white;
+        }
+        
+        .table-custom th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .product-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .image-upload-container {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .image-upload-container:hover {
+            border-color: var(--accent-color);
+            background-color: #f8f9fa;
+        }
+        
+        .image-upload-container.dragover {
+            border-color: var(--accent-color);
+            background-color: #e3f2fd;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .modal-header {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(100%);
+                width: 100%;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط الجانبي -->
+    <div class="sidebar" id="sidebar">
+        <div class="p-4">
+            <div class="text-center mb-4">
+                <h4 class="mb-0">Moso Interior</h4>
+                <small class="text-white-50">Dashboard</small>
+            </div>
+            
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">
+                        <i class="bi bi-speedometer2"></i>
+                        لوحة التحكم
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-box-seam"></i>
+                        إدارة المنتجات
+                    </a>
+                </li>
+                <li class="nav-item mt-4">
+                    <a class="nav-link text-warning" href="shop-listing.html">
+                        <i class="bi bi-arrow-left"></i>
+                        العودة للمتجر
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content" id="mainContent">
+        <!-- شريط التنقل العلوي -->
+        <nav class="navbar navbar-custom navbar-expand-lg">
+            <div class="container-fluid">
+                <button class="btn btn-primary-custom" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                
+                <div class="navbar-nav ms-auto">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i>
+                            Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">الملف الشخصي</a></li>
+                            <li><a class="dropdown-item" href="#">الإعدادات</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#">تسجيل الخروج</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- محتوى الصفحة -->
+        <div class="container-fluid py-4">
+            <!-- إحصائيات سريعة -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card card-custom stats-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h5 class="card-title">إجمالي المنتجات</h5>
+                                    <h2 id="totalProducts">0</h2>
+                                </div>
+                                <div class="align-self-center">
+                                    <i class="bi bi-box-seam display-4 opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom stats-card-2">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h5 class="card-title">الفئات</h5>
+                                    <h2 id="totalCategories">0</h2>
+                                </div>
+                                <div class="align-self-center">
+                                    <i class="bi bi-tags display-4 opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom stats-card-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h5 class="card-title">القيمة الإجمالية</h5>
+                                    <h2 id="totalValue">$0</h2>
+                                </div>
+                                <div class="align-self-center">
+                                    <i class="bi bi-currency-dollar display-4 opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم إدارة المنتجات -->
+            <div class="card card-custom">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">إدارة المنتجات</h5>
+                    <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                        <i class="bi bi-plus-circle"></i> إضافة منتج جديد
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-custom">
+                            <thead>
+                                <tr>
+                                    <th>الصورة</th>
+                                    <th>اسم المنتج</th>
+                                    <th>الفئة</th>
+                                    <th>السعر</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTable">
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">جاري التحميل...</span>
+                                        </div>
+                                        <p class="mt-2">جاري تحميل المنتجات...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal إضافة منتج جديد -->
+    <div class="modal fade" id="addProductModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة منتج جديد</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addProductForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="productTitle" class="form-label">اسم المنتج *</label>
+                                <input type="text" class="form-control" id="productTitle" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="productCategory" class="form-label">الفئة *</label>
+                                <select class="form-select" id="productCategory" required>
+                                    <option value="">اختر الفئة</option>
+                                    <option value="Bathroom">حمام</option>
+                                    <option value="Dining">طعام</option>
+                                    <option value="Living Room">غرفة معيشة</option>
+                                    <option value="Children Bedroom">غرفة أطفال</option>
+                                    <option value="Kitchen">مطبخ</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="productPrice" class="form-label">السعر ($) *</label>
+                                <input type="number" class="form-control" id="productPrice" step="0.01" min="0" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">صورة المنتج *</label>
+                                <div class="image-upload-container" id="imageUploadContainer">
+                                    <i class="bi bi-cloud-upload display-4 text-muted mb-2"></i>
+                                    <p class="text-muted mb-1">انقر لرفع صورة</p>
+                                    <small class="text-muted">JPEG, PNG, JPG, GIF - الحد الأقصى 2MB</small>
+                                    <input type="file" class="file-input" id="productImage" accept="image/*" required>
+                                </div>
+                                <img id="imagePreview" class="image-preview mt-3">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productDescription" class="form-label">الوصف</label>
+                            <textarea class="form-control" id="productDescription" rows="3" placeholder="وصف المنتج (اختياري)"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary-custom" id="saveProductBtn">حفظ المنتج</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    // استخدام JavaScript عادي بدلاً من jQuery لتجنب المشاكل
+    document.addEventListener('DOMContentLoaded', function() {
+        const API_BASE = 'http://localhost:8000/api';
+        
+        // عناصر DOM
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const saveProductBtn = document.getElementById('saveProductBtn');
+        const imageUploadContainer = document.getElementById('imageUploadContainer');
+        const productImage = document.getElementById('productImage');
+        const imagePreview = document.getElementById('imagePreview');
+        const productsTable = document.getElementById('productsTable');
+
+        // تبديل الشريط الجانبي
+        if (sidebarToggle && sidebar && mainContent) {
+            sidebarToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+                mainContent.classList.toggle('main-content');
+            });
+        }
+
+        // تحميل المنتجات عند فتح الصفحة
+        loadProducts();
+
+        // حدث رفع الصورة
+        if (imageUploadContainer && productImage) {
+            imageUploadContainer.addEventListener('click', function() {
+                productImage.click();
+            });
+
+            productImage.addEventListener('change', function(e) {
+                handleImagePreview(e);
+            });
+        }
+
+        // حدث حفظ المنتج
+        if (saveProductBtn) {
+            saveProductBtn.addEventListener('click', addProduct);
+        }
+
+        // دالة معاينة الصورة
+        function handleImagePreview(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.size > 2 * 1024 * 1024) {
+                    showAlert('حجم الصورة يجب أن يكون أقل من 2MB', 'danger');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // دالة تحميل المنتجات
+        function loadProducts() {
+            fetch(`${API_BASE}/products`)
+                .then(response => response.json())
+                .then(response => {
+                    if (response.status) {
+                        displayProducts(response.data);
+                        updateStats(response.data);
+                    } else {
+                        productsTable.innerHTML = `
+                            <tr>
+                                <td colspan="6" class="text-center text-danger">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    خطأ في تحميل المنتجات: ${response.message}
+                                </td>
+                            </tr>
+                        `;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    productsTable.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="text-center text-danger">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                خطأ في الاتصال بالخادم
+                            </td>
+                        </tr>
+                    `;
+                });
+        }
+
+        // دالة عرض المنتجات
+        function displayProducts(products) {
+            let html = '';
+            
+            if (products.length === 0) {
+                html = `
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">
+                            <i class="bi bi-inbox display-4 d-block mb-2"></i>
+                            لا توجد منتجات حالياً
+                        </td>
+                    </tr>
+                `;
+            } else {
+                products.forEach(product => {
+                    const imageUrl = product.image ? 
+                        `http://localhost:8000/storage/${product.image}` : 
+                        'images/shop/default-product.jpg';
+                    
+                    html += `
+                        <tr>
+                            <td>
+                                <img src="${imageUrl}" 
+                                     class="product-image" 
+                                     alt="${product.title}"
+                                     onerror="this.src='images/shop/default-product.jpg'">
+                            </td>
+                            <td>${product.title}</td>
+                            <td>
+                                <span class="badge bg-primary">${product.category}</span>
+                            </td>
+                            <td>$${product.price}</td>
+                            <td>${new Date(product.created_at).toLocaleDateString('ar-EG')}</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-danger delete-btn" data-id="${product.id}">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+            
+            productsTable.innerHTML = html;
+            
+            // إضافة أحداث لحذف المنتجات
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                        deleteProduct(productId);
+                    }
+                });
+            });
+        }
+
+        // دالة تحديث الإحصائيات
+        function updateStats(products) {
+            document.getElementById('totalProducts').textContent = products.length;
+            
+            const categories = [...new Set(products.map(p => p.category))];
+            document.getElementById('totalCategories').textContent = categories.length;
+            
+            const totalValue = products.reduce((sum, product) => sum + parseFloat(product.price), 0);
+            document.getElementById('totalValue').textContent = '$' + totalValue.toFixed(2);
+        }
+
+        // دالة إضافة منتج جديد
+        function addProduct() {
+            const title = document.getElementById('productTitle').value;
+            const category = document.getElementById('productCategory').value;
+            const price = document.getElementById('productPrice').value;
+            const description = document.getElementById('productDescription').value;
+            const imageFile = document.getElementById('productImage').files[0];
+
+            // التحقق من البيانات
+            if (!title || !category || !price || !imageFile) {
+                showAlert('يرجى ملء جميع الحقول المطلوبة', 'danger');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('category', category);
+            formData.append('price', price);
+            formData.append('description', description);
+            formData.append('image', imageFile);
+
+            // تعطيل زر الحفظ
+            saveProductBtn.disabled = true;
+            saveProductBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> جاري الحفظ...';
+
+            fetch(`${API_BASE}/products`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(response => {
+                if (response.status) {
+                    // إغلاق المودال
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('addProductModal'));
+                    modal.hide();
+                    
+                    // إعادة تعيين الفورم
+                    document.getElementById('addProductForm').reset();
+                    imagePreview.style.display = 'none';
+                    
+                    // إعادة تحميل المنتجات
+                    loadProducts();
+                    
+                    showAlert('تم إضافة المنتج بنجاح', 'success');
+                } else {
+                    showAlert('خطأ: ' + response.message, 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showAlert('خطأ في الاتصال بالخادم', 'danger');
+            })
+            .finally(() => {
+                // إعادة تمكين زر الحفظ
+                saveProductBtn.disabled = false;
+                saveProductBtn.innerHTML = 'حفظ المنتج';
+            });
+        }
+
+        // دالة حذف المنتج
+        function deleteProduct(productId) {
+            fetch(`${API_BASE}/products/${productId}`, {
+                method: 'DELETE'
+            })
+            .then(response => response.json())
+            .then(response => {
+                if (response.status) {
+                    loadProducts();
+                    showAlert('تم حذف المنتج بنجاح', 'success');
+                } else {
+                    showAlert('خطأ: ' + response.message, 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showAlert('خطأ في الاتصال بالخادم', 'danger');
+            });
+        }
+
+        // دالة عرض التنبيهات
+        function showAlert(message, type) {
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const alertHtml = `
+                <div class="alert ${alertClass} alert-dismissible fade show position-fixed" 
+                     style="top: 20px; left: 20px; z-index: 9999; min-width: 300px;">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', alertHtml);
+            
+            // إزالة التنبيه تلقائياً بعد 5 ثواني
+            setTimeout(() => {
+                const alert = document.querySelector('.alert');
+                if (alert) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+
+        // إعادة تعيين الفورم عند إغلاق المودال
+        document.getElementById('addProductModal').addEventListener('hidden.bs.modal', function() {
+            document.getElementById('addProductForm').reset();
+            imagePreview.style.display = 'none';
+        });
+    });
+    </script>
+</body>
+</html>

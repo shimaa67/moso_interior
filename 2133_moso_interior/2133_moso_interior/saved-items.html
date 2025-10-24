@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="">
+        <meta name="author" content="Tooplate">
+        <title>Moso Interior - Saved Items</title>
+
+        <!-- CSS FILES -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100;300;400;600;700&display=swap" rel="stylesheet">
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/bootstrap-icons.css" rel="stylesheet">
+        <link href="css/owl.carousel.min.css" rel="stylesheet">
+        <link href="css/tooplate-moso-interior.css" rel="stylesheet">
+        
+        <style>
+            .product-image {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+                border-radius: 10px;
+            }
+            .saved-item {
+                border: 1px solid #e9ecef;
+                border-radius: 10px;
+                padding: 20px;
+                margin-bottom: 20px;
+                background: white;
+                transition: all 0.3s ease;
+            }
+            .saved-item:hover {
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                transform: translateY(-2px);
+            }
+            .save-bookmark {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .save-bookmark:hover {
+                transform: scale(1.2);
+                color: #ffc107 !important;
+            }
+            .wishlist-badge {
+                position: absolute;
+                top: -5px;
+                right: -5px;
+                background: #dc3545;
+                color: white;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .saved-badge {
+                position: absolute;
+                top: -5px;
+                right: -5px;
+                background: #ffc107;
+                color: black;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .empty-saved {
+                text-align: center;
+                padding: 60px 20px;
+            }
+            .empty-saved i {
+                font-size: 4rem;
+                color: #6c757d;
+                margin-bottom: 20px;
+            }
+            .alert-notification {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 9999;
+                min-width: 300px;
+            }
+        </style>
+    </head>
+    
+    <body class="saved-items-page">
+
+        <nav class="navbar navbar-expand-lg bg-light fixed-top shadow-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Moso <span class="tooplate-red">Inter</span><span class="tooplate-green">ior</span></a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="index.html#section_1">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="index.html#section_2">About</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle click-scroll" href="index.html#section_3" id="navbarLightDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                            <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="navbarLightDropdownMenuLink">
+                                <li><a class="dropdown-item" href="shop-listing.html">Shop Listing</a></li>
+                                <li><a class="dropdown-item" href="shop-detail.html">Shop Detail</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="index.html#section_4">Reviews</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="index.html#section_5">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="wishlist.html">
+                                <i class="bi bi-heart-fill text-danger"></i>
+                                <span id="wishlistCount" class="wishlist-badge">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link position-relative active" href="saved-items.html">
+                                <i class="bi bi-bookmark-fill text-warning"></i>
+                                <span id="savedCount" class="saved-badge">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <header class="site-header d-flex justify-content-center align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12 col-12">
+                            <h1 class="text-white">Saved Items</h1>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="saved-section section-padding">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-10 col-12 mx-auto">
+                            <!-- معلومات المحفوظات -->
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div>
+                                    <h2>Saved for Later</h2>
+                                    <p class="mb-0" id="savedSummary">0 items saved for later</p>
+                                </div>
+                                <div>
+                                    <button id="clearSaved" class="btn btn-outline-warning">
+                                        <i class="bi bi-trash"></i> Clear All Saved
+                                    </button>
+                                    <a href="shop-listing.html" class="btn btn-primary">
+                                        <i class="bi bi-arrow-left"></i> Continue Shopping
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- حاوية المنتجات المحفوظة -->
+                            <div id="saved-container">
+                                <div class="text-center py-5">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading saved items...</span>
+                                    </div>
+                                    <p class="mt-2">Loading your saved products...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#36363e" fill-opacity="1" d="M0,96L40,117.3C80,139,160,181,240,186.7C320,192,400,160,480,149.3C560,139,640,149,720,176C800,203,880,245,960,250.7C1040,256,1120,224,1200,229.3C1280,235,1360,277,1400,298.7L1440,320L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z"></path></svg>
+        </main>
+
+        <footer class="site-footer section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-5 col-12 mb-3">
+                        <h3><a href="index.html" class="custom-link mb-1">Moso Interior</a></h3>
+                        <p class="text-white">Since 1986, We crafted interior products for better spaces</p>
+                        <p class="text-white"><a href="https://www.tooplate.com" target="_parent">Web Design: Tooplate</a></p>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-12 ms-lg-auto mb-3">
+                        <h3 class="text-white mb-3">Store</h3>
+                        <p class="text-white mt-2">
+                            <i class="bi-geo-alt"></i>
+                            Berlin, Germany
+                        </p>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-12 mb-3">
+                        <h3 class="text-white mb-3">Contact Info</h3>
+                        <p class="text-white mb-1">
+                            <i class="bi-telephone me-1"></i>
+                            <a href="tel: 090-080-0760" class="text-white">090-080-0760</a>
+                        </p>
+                        <p class="text-white mb-0">
+                            <i class="bi-envelope me-1"></i>
+                            <a href="mailto:info@company.com" class="text-white">info@company.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- JAVASCRIPT FILES -->
+        <script src="js/jquery.min.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+        <script src="js/click-scroll.js"></script>
+        <script src="js/jquery.backstretch.min.js"></script>
+        <script src="js/owl.carousel.min.js"></script>
+        <script src="js/custom.js"></script>
+
+        <script>
+        // نظام إدارة الحفظ لوقت لاحق
+        const SaveForLaterManager = {
+            // الحصول على قائمة الحفظ من localStorage
+            getSavedItems: function() {
+                const saved = localStorage.getItem('moso_saved_items');
+                return saved ? JSON.parse(saved) : [];
+            },
+
+            // حفظ القائمة في localStorage
+            saveItems: function(items) {
+                localStorage.setItem('moso_saved_items', JSON.stringify(items));
+                this.updateSavedSummary();
+                this.updateSavedCount();
+            },
+
+            // إضافة منتج إلى قائمة الحفظ
+            addToSaved: function(productId) {
+                const savedItems = this.getSavedItems();
+                const numericProductId = parseInt(productId);
+                
+                if (!savedItems.includes(numericProductId)) {
+                    savedItems.push(numericProductId);
+                    this.saveItems(savedItems);
+                    this.showNotification('تم حفظ المنتج لوقت لاحق!', 'success');
+                    this.updateBookmarkIcon(productId, true);
+                    console.log('تمت الإضافة إلى الحفظ:', numericProductId);
+                    return true;
+                } else {
+                    this.showNotification('المنتج محفوظ مسبقاً!', 'info');
+                    return false;
+                }
+            },
+
+            // إزالة منتج من قائمة الحفظ
+            removeFromSaved: function(productId) {
+                const savedItems = this.getSavedItems();
+                const numericProductId = parseInt(productId);
+                const index = savedItems.indexOf(numericProductId);
+                if (index > -1) {
+                    savedItems.splice(index, 1);
+                    this.saveItems(savedItems);
+                    this.showNotification('تم إزالة المنتج من القائمة!', 'info');
+                    this.updateBookmarkIcon(productId, false);
+                    this.loadSavedProducts(); // إعادة تحميل المنتجات
+                    console.log('تمت الإزالة من الحفظ:', numericProductId);
+                    return true;
+                }
+                return false;
+            },
+
+            // مسح المحفوظات بالكامل
+            clearSaved: function() {
+                if (this.getSavedItems().length > 0) {
+                    if (confirm('Are you sure you want to clear all saved items?')) {
+                        localStorage.removeItem('moso_saved_items');
+                        this.updateSavedSummary();
+                        this.updateSavedCount();
+                        this.loadSavedProducts();
+                        this.showNotification('تم مسح المحفوظات بالكامل!', 'info');
+                    }
+                } else {
+                    this.showNotification('لا توجد محفوظات!', 'warning');
+                }
+            },
+
+            // تحديث عداد المحفوظات في الشريط العلوي
+            updateSavedCount: function() {
+                const savedItems = this.getSavedItems();
+                $('#savedCount').text(savedItems.length);
+            },
+
+            // التحقق إذا كان المنتج محفوظاً
+            isSaved: function(productId) {
+                const savedItems = this.getSavedItems();
+                const numericProductId = parseInt(productId);
+                return savedItems.includes(numericProductId);
+            },
+
+            // تحديث أيقونة الإشارة المرجعية
+            updateBookmarkIcon: function(productId, isSaved) {
+                const bookmarkIcon = $(`.save-bookmark[data-product-id="${productId}"]`);
+                if (bookmarkIcon.length) {
+                    if (isSaved) {
+                        bookmarkIcon.removeClass('bi-bookmark').addClass('bi-bookmark-fill text-warning');
+                        console.log('تم تحديث الأيقونة: مملوء - المنتج:', productId);
+                    } else {
+                        bookmarkIcon.removeClass('bi-bookmark-fill text-warning').addClass('bi-bookmark');
+                        console.log('تم تحديث الأيقونة: فارغ - المنتج:', productId);
+                    }
+                } else {
+                    console.log('لم يتم العثور على أيقونة الإشارة المرجعية للمنتج:', productId);
+                }
+            },
+
+            // تحديث جميع أيقونات الإشارات المرجعية
+            updateAllBookmarkIcons: function() {
+                $('.save-bookmark').each(function() {
+                    const productId = $(this).data('product-id');
+                    if (SaveForLaterManager.isSaved(productId)) {
+                        $(this).removeClass('bi-bookmark').addClass('bi-bookmark-fill text-warning');
+                    } else {
+                        $(this).removeClass('bi-bookmark-fill text-warning').addClass('bi-bookmark');
+                    }
+                });
+            },
+
+            // تحديث ملخص المحفوظات
+            updateSavedSummary: function() {
+                const savedItems = this.getSavedItems();
+                const itemCount = savedItems.length;
+                const itemText = itemCount === 1 ? 'item' : 'items';
+                $('#savedSummary').text(`${itemCount} ${itemText} saved for later`);
+            },
+
+            // عرض إشعار
+            showNotification: function(message, type) {
+                const alertClass = type === 'success' ? 'alert-success' : 
+                                 type === 'info' ? 'alert-info' : 
+                                 type === 'warning' ? 'alert-warning' : 'alert-danger';
+                
+                $('.alert-notification').remove();
+                
+                const notification = $(`
+                    <div class="alert ${alertClass} alert-dismissible fade show alert-notification" role="alert">
+                        <i class="bi ${type === 'success' ? 'bi-check-circle' : 
+                                      type === 'info' ? 'bi-info-circle' : 
+                                      type === 'warning' ? 'bi-exclamation-triangle' : 'bi-x-circle'} me-2"></i>
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `);
+                
+                $('body').append(notification);
+                
+                setTimeout(() => {
+                    notification.alert('close');
+                }, 3000);
+            },
+
+            // تحميل المنتجات المحفوظة من API
+            loadSavedProducts: function() {
+                const savedItems = this.getSavedItems();
+                
+                if (savedItems.length === 0) {
+                    this.showEmptySaved();
+                    this.updateSavedSummary();
+                    return;
+                }
+
+                // إظهار حالة التحميل
+                $('#saved-container').html(`
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading saved items...</span>
+                        </div>
+                        <p class="mt-2">Loading your saved products...</p>
+                    </div>
+                `);
+
+                // جلب جميع المنتجات ثم تصفية المحفوظات
+                $.ajax({
+                    url: 'http://localhost:8000/api/products',
+                    method: 'GET',
+                    success: (response) => {
+                        if (response.status) {
+                            const allProducts = response.data;
+                            const savedProducts = allProducts.filter(product => 
+                                savedItems.includes(parseInt(product.id))
+                            );
+                            
+                            this.displaySavedProducts(savedProducts);
+                        } else {
+                            this.showError('Failed to load products from server');
+                        }
+                    },
+                    error: (xhr, status, error) => {
+                        console.error('Error fetching saved products:', error);
+                        this.showError('Cannot connect to the server. Please make sure the server is running.');
+                    }
+                });
+            },
+
+            // عرض المنتجات المحفوظة
+            displaySavedProducts: function(products) {
+                let html = '';
+
+                if (products.length === 0) {
+                    this.showEmptySaved();
+                    return;
+                }
+
+                products.forEach(product => {
+                    const imageUrl = product.image_url || 
+                                   (product.image ? `http://localhost:8000/storage/${product.image}` : 
+                                   'images/shop/default-product.jpg');
+                    
+                    html += `
+                    <div class="saved-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 col-12 mb-3 mb-md-0">
+                                <img src="${imageUrl}" 
+                                     class="product-image" 
+                                     alt="${product.title}"
+                                     onerror="this.src='images/shop/default-product.jpg'">
+                            </div>
+                            <div class="col-md-6 col-12 mb-3 mb-md-0">
+                                <h4 class="mb-2">${product.title}</h4>
+                                <p class="text-muted mb-2">
+                                    <i class="bi bi-tag me-1"></i>${product.category || 'General'}
+                                </p>
+                                ${product.description ? `<p class="mb-2">${product.description}</p>` : ''}
+                                <div class="d-flex align-items-center">
+                                    <span class="text-primary fw-bold fs-5">$${product.price}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-12 text-md-end">
+                                <div class="d-flex flex-md-column align-items-md-end gap-2">
+                                    <a href="shop-detail.html?id=${product.id}" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i> View Details
+                                    </a>
+                                    <button class="btn btn-outline-warning btn-sm remove-from-saved" 
+                                            data-product-id="${product.id}">
+                                        <i class="bi bi-bookmark-check me-1"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                });
+
+                $('#saved-container').html(html);
+
+                // إضافة أحداث النقر لأزرار الإزالة
+                $('.remove-from-saved').click(function() {
+                    const productId = $(this).data('product-id');
+                    SaveForLaterManager.removeFromSaved(productId);
+                });
+            },
+
+            // عرض حالة المحفوظات الفارغة
+            showEmptySaved: function() {
+                const html = `
+                    <div class="empty-saved">
+                        <i class="bi bi-bookmark"></i>
+                        <h3 class="mb-3">No Saved Items</h3>
+                        <p class="text-muted mb-4">Start saving products you want to check out later!</p>
+                        <a href="shop-listing.html" class="btn btn-primary btn-lg">
+                            <i class="bi bi-bag me-2"></i> Start Shopping
+                        </a>
+                    </div>
+                `;
+                $('#saved-container').html(html);
+                $('#savedSummary').text('0 items saved for later');
+            },
+
+            // عرض رسالة الخطأ
+            showError: function(message) {
+                const html = `
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Error:</strong> ${message}
+                    </div>
+                `;
+                $('#saved-container').html(html);
+            },
+
+            // تهيئة النظام
+            init: function() {
+                this.updateSavedSummary();
+                this.updateSavedCount();
+                this.loadSavedProducts();
+
+                // حدث مسح المحفوظات
+                $('#clearSaved').click(() => {
+                    this.clearSaved();
+                });
+            }
+        };
+
+        // نظام إدارة المفضلة (مطلوب للعداد)
+        const WishlistManager = {
+            getWishlist: function() {
+                const wishlist = localStorage.getItem('moso_wishlist');
+                return wishlist ? JSON.parse(wishlist) : [];
+            },
+            updateWishlistCount: function() {
+                const wishlist = this.getWishlist();
+                $('#wishlistCount').text(wishlist.length);
+            }
+        };
+
+        // تهيئة الصفحة
+        $(document).ready(function() {
+            WishlistManager.updateWishlistCount();
+            SaveForLaterManager.init();
+        });
+        </script>
+    </body>
+</html>

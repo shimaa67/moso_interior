@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="">
+        <meta name="author" content="Tooplate">
+        <title>Moso Interior - Product Detail Page</title>
+
+        <!-- CSS FILES -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100;300;400;600;700&display=swap" rel="stylesheet">
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/bootstrap-icons.css" rel="stylesheet">
+        <link href="css/owl.carousel.min.css" rel="stylesheet">
+        <link href="css/tooplate-moso-interior.css" rel="stylesheet">
+        
+        <style>
+            .loading-spinner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 400px;
+            }
+            .error-container {
+                text-align: center;
+                padding: 60px 20px;
+            }
+            .shop-image {
+                width: 100%;
+                height: 400px;
+                object-fit: cover;
+                border-radius: 10px;
+            }
+            .shop-thumb img {
+                width: 100%;
+                height: 350px;
+                object-fit: cover;
+            }
+            
+        </style>
+    </head>
+    
+    <body class="shop-detail-page">
+
+        <nav class="navbar navbar-expand-lg bg-light fixed-top shadow-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Moso <span class="tooplate-red">Inter</span><span class="tooplate-green">ior</span></a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll active" href="index.html#section_1">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll inactive" href="index.html#section_2">About</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle click-scroll inactive" href="index.html#section_3" id="navbarLightDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+
+                            <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="navbarLightDropdownMenuLink">
+                                <li><a class="dropdown-item" href="shop-listing.html">Shop Listing</a></li>
+
+                                <li><a class="dropdown-item active" href="shop-detail.html">Shop Detail</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll inactive" href="index.html#section_4">Reviews</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll inactive" href="index.html#section_5">Contact</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="wishlist.html">
+                                <i class="bi bi-heart-fill text-danger"></i>
+                                <span id="wishlistCount" class="wishlist-badge">0</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="saved-items.html">
+                                <i class="bi bi-bookmark-fill text-warning"></i>
+                                <span id="savedCount" class="saved-badge">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <header class="site-header d-flex justify-content-center align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12 col-12">
+                            <h1 class="text-white">Product Detail</h1>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Loading Spinner -->
+            <div id="productLoading" class="loading-spinner">
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading product...</span>
+                    </div>
+                    <p class="mt-2">Loading product details...</p>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="productError" class="error-container" style="display: none;">
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <strong>Error:</strong> <span id="errorMessage">Failed to load product details.</span>
+                    <div class="mt-3">
+                        <a href="shop-listing.html" class="btn btn-primary me-2">Back to Products</a>
+                        <button class="btn btn-outline-primary" onclick="location.reload()">Try Again</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Content (will be populated by JavaScript) -->
+            <div id="productContent" style="display: none;">
+                <!-- شريط تفاصيل المنتج -->
+                <section class="shop-detail-bar section-bg" id="productDetailBar">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8 col-12 d-flex">
+                                <p class="shop-detail-bar-wrap d-flex flex-wrap mb-0">
+                                    <span class="me-2">Price:</span>
+                                    <strong class="shop-pricing-text" id="productPrice">$0</strong>
+                                </p>
+
+                                <p class="shop-detail-bar-wrap d-flex flex-wrap ms-lg-5 ms-4 mb-0">
+                                    <span class="me-2">Condition:</span>
+                                    <strong class="shop-condition-text" id="productCondition">Good</strong>
+                                </p>
+
+                                <p class="shop-detail-bar-wrap d-flex flex-wrap ms-lg-5 ms-4 mb-0">
+                                    <span class="me-2">Type:</span>
+                                    <strong id="productType">Family</strong>
+                                </p>
+                            </div>
+
+                            <div class="col-lg-5 col-md-4 col-12 social-share d-flex align-items-center ms-lg-auto mt-3 mt-lg-0 mt-md-0">
+                                <p class="mb-0 me-3 ms-lg-auto ms-md-auto">Share:</p>
+
+                                <ul class="social-icon">
+                                    <li class="social-icon-item">
+                                        <a href="#" class="social-icon-link social-icon-twitter bi-twitter"></a>
+                                    </li>
+
+                                    <li class="social-icon-item">
+                                        <a href="#" class="social-icon-link social-icon-facebook bi-facebook"></a>
+                                    </li>
+
+                                    <li class="social-icon-item">
+                                        <a href="#" class="social-icon-link social-icon-pinterest bi-pinterest"></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- القسم الأول: النص على اليسار والصورة على اليمين -->
+                <section class="shop-detail-section section-padding">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 col-12 m-auto">
+                                <div class="custom-block shop-detail-custom-block">
+                                    <h3 class="mb-3" id="productTitle">Product Title</h3>
+                                    <div id="productDescription">
+                                        <p>Product description loading...</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-12">
+                                <div class="shop-image-wrap">
+                                    <img id="mainProductImage" src="" class="shop-image img-fluid" alt="Product Image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- القسم الثاني: الصورة على اليسار والنص على اليمين -->
+                <section class="shop-detail-section section-padding section-bg">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 col-12">
+                                <div class="shop-image-wrap">
+                                    <img id="secondaryProductImage" src="" class="shop-image img-fluid" alt="Secondary Product Image">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-12 m-auto">
+                                <div class="custom-block shop-detail-custom-block">
+                                    <h3 class="mb-3" id="additionalTitle">Additional Information</h3>
+                                    <div id="additionalDescription">
+                                        <p>Additional product information loading...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- معرض الصور -->
+                <section class="shop-detail-section section-padding pb-0">
+                    <div class="container">
+                        <div class="row" id="productGallery">
+                            <!-- سيتم إضافة الصور هنا عبر JavaScript -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#36363e" fill-opacity="1" d="M0,96L40,117.3C80,139,160,181,240,186.7C320,192,400,160,480,149.3C560,139,640,149,720,176C800,203,880,245,960,250.7C1040,256,1120,224,1200,229.3C1280,235,1360,277,1400,298.7L1440,320L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z"></path></svg>
+        </main>
+
+        <footer class="site-footer section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-5 col-12 mb-3">
+                        <h3><a href="index.html" class="custom-link mb-1">Moso Interior</a></h3>
+                        <p class="text-white">Since 1986, We crafted interior products for better spaces</p>
+                        <p class="text-white"><a href="https://www.tooplate.com/free-templates" target="_parent">Web Design: Tooplate</a></p>
+                    </div>
+
+                    <div class="col-lg-3 col-md-3 col-12 ms-lg-auto mb-3">
+                        <h3 class="text-white mb-3">Store</h3>
+                        <p class="text-white mt-2">
+                            <i class="bi-geo-alt"></i>
+                            Berlin, Germany
+                        </p>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-12 mb-3">
+                        <h3 class="text-white mb-3">Contact Info</h3>
+                        <p class="text-white mb-1">
+                            <i class="bi-telephone me-1"></i>
+                            <a href="tel: 090-080-0760" class="text-white">090-080-0760</a>
+                        </p>
+                        <p class="text-white mb-0">
+                            <i class="bi-envelope me-1"></i>
+                            <a href="mailto:info@company.com" class="text-white">info@company.com</a>
+                        </p>
+                    </div>
+
+                    <div class="col-lg-6 col-md-7 copyright-text-wrap col-12 d-flex flex-wrap align-items-center mt-4 ms-auto">
+                        <p class="copyright-text mb-0 me-4">Copyright © Moso Interior 2048</p>
+
+                        <ul class="social-icon">
+                            <li class="social-icon-item">
+                                <a href="#" class="social-icon-link social-icon-twitter bi-twitter"></a>
+                            </li>
+
+                            <li class="social-icon-item">
+                                <a href="#" class="social-icon-link social-icon-facebook bi-facebook"></a>
+                            </li>
+
+                            <li class="social-icon-item">
+                                <a href="#" class="social-icon-link social-icon-instagram bi-instagram"></a>
+                            </li>
+
+                            <li class="social-icon-item">
+                                <a href="#" class="social-icon-link social-icon-pinterest bi-pinterest"></a>
+                            </li>
+
+                            <li class="social-icon-item">
+                                <a href="#" class="social-icon-link social-icon-whatsapp bi-whatsapp"></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- JAVASCRIPT FILES -->
+        <script src="js/jquery.min.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+        <script src="js/click-scroll.js"></script>
+        <script src="js/jquery.backstretch.min.js"></script>
+        <script src="js/owl.carousel.min.js"></script>
+        <script src="js/custom.js"></script>
+
+        <script>
+        // نظام إدارة المفضلة
+        const WishlistManager = {
+            getWishlist: function() {
+                const wishlist = localStorage.getItem('moso_wishlist');
+                return wishlist ? JSON.parse(wishlist) : [];
+            },
+            saveWishlist: function(wishlist) {
+                localStorage.setItem('moso_wishlist', JSON.stringify(wishlist));
+                this.updateWishlistCount();
+            },
+            updateWishlistCount: function() {
+                const wishlist = this.getWishlist();
+                $('#wishlistCount').text(wishlist.length);
+            },
+            init: function() {
+                this.updateWishlistCount();
+            }
+        };
+
+        // نظام إدارة الحفظ لوقت لاحق
+        const SaveForLaterManager = {
+            getSavedItems: function() {
+                const saved = localStorage.getItem('moso_saved_items');
+                return saved ? JSON.parse(saved) : [];
+            },
+            updateSavedCount: function() {
+                const savedItems = this.getSavedItems();
+                $('#savedCount').text(savedItems.length);
+            },
+            init: function() {
+                this.updateSavedCount();
+            }
+        };
+
+        // المتغيرات العامة
+        let currentProductId = null;
+        const API_BASE = 'http://localhost:8000/api';
+
+        // الكود الرئيسي للصفحة
+        $(document).ready(function() {
+            console.log('Page loaded, initializing systems...');
+            
+            // تهيئة الأنظمة
+            WishlistManager.init();
+            SaveForLaterManager.init();
+
+            // تحميل بيانات المنتج
+            loadProductDetails();
+        });
+
+        // دالة تحميل تفاصيل المنتج
+        function loadProductDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            console.log('Product ID from URL:', productId);
+
+            if (!productId) {
+                showError('Product ID not found in URL. Please check the link.');
+                return;
+            }
+
+            currentProductId = productId;
+
+            console.log('Fetching product from:', `${API_BASE}/products/${productId}`);
+
+            $.ajax({
+                url: `${API_BASE}/products/${productId}`,
+                method: 'GET',
+                timeout: 10000,
+                success: function(response) {
+                    console.log('API Response:', response);
+                    
+                    if (response.status) {
+                        displayProductDetails(response.data);
+                    } else {
+                        showError(response.message || 'Failed to load product data from server');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error fetching product:', error);
+                    
+                    if (status === 'timeout') {
+                        showError('Request timeout. Server is taking too long to respond.');
+                    } else if (xhr.status === 404) {
+                        showError('Product not found. Please check the product ID.');
+                    } else {
+                        showError('Cannot connect to the server. Please make sure the server is running.');
+                    }
+                }
+            });
+        }
+
+        // دالة عرض تفاصيل المنتج
+        function displayProductDetails(product) {
+            console.log('Displaying product details:', product);
+            
+            // تحديث البيانات الأساسية
+            $('#productTitle').text(product.title || 'No Title');
+            $('#productPrice').text(`$${product.price || '0'}`);
+            $('#productCondition').text('Good'); // يمكن جلبها من قاعدة البيانات إذا كانت موجودة
+            $('#productType').text('Family'); // يمكن جلبها من قاعدة البيانات إذا كانت موجودة
+            
+            // التعامل مع الوصف
+            if (product.description && product.description.trim() !== '') {
+                $('#productDescription').html(`<p>${product.description}</p>`);
+            } else {
+                $('#productDescription').html(`
+                    <p>This ${product.category || 'product'} offers excellent quality and design. 
+                    Perfect for modern interior spaces with its elegant appearance and durable construction.</p>
+                    <p>Contact us for more information about customization options and delivery details.</p>
+                `);
+            }
+
+            // تحديث الصور
+            const mainImageUrl = product.image_url || 
+                               (product.image ? `http://localhost:8000/storage/${product.image}` : 
+                               'images/shop/mock-up-poster-modern-dining-room-interior-design-with-white-empty-wall.jpg');
+            
+            const secondaryImageUrl = 'images/shop/minimal-bathroom-interior-design-with-wooden-furniture.jpg';
+            
+            $('#mainProductImage')
+                .attr('src', mainImageUrl)
+                .attr('alt', product.title || 'Product Image')
+                .on('error', function() {
+                    $(this).attr('src', 'images/shop/mock-up-poster-modern-dining-room-interior-design-with-white-empty-wall.jpg');
+                });
+
+            $('#secondaryProductImage')
+                .attr('src', secondaryImageUrl)
+                .attr('alt', 'Additional Product Image');
+
+            // تحديث المعلومات الإضافية بناءً على الفئة
+            updateAdditionalContent(product.category);
+
+            // إنشاء معرض الصور
+            createImageGallery(product.category);
+
+            // إظهار المحتوى وإخفاء مؤشر التحميل
+            $('#productLoading').hide();
+            $('#productContent').show();
+        }
+
+        // دالة تحديث المحتوى الإضافي بناءً على الفئة
+        function updateAdditionalContent(category) {
+            const categoryContent = {
+                'Bathroom': {
+                    title: 'Bathroom Design Excellence',
+                    description: 'Our bathroom collections feature premium materials and innovative designs that combine functionality with luxury. Each piece is crafted to withstand humid environments while maintaining elegant aesthetics.'
+                },
+                'Dining': {
+                    title: 'Dining Room Elegance',
+                    description: 'Create memorable dining experiences with our carefully designed dining collections. From family gatherings to formal dinners, our furniture combines comfort, durability, and sophisticated design.'
+                },
+                'Living Room': {
+                    title: 'Living Room Comfort',
+                    description: 'Transform your living space with our comfortable and stylish furniture collections. Designed for both relaxation and entertainment, our pieces feature ergonomic designs and premium materials.'
+                },
+                'Kitchen': {
+                    title: 'Kitchen Innovation',
+                    description: 'Discover our innovative kitchen solutions that combine smart storage with elegant design. Create a functional and beautiful kitchen space with our premium collections.'
+                },
+                'Children Bedroom': {
+                    title: 'Children Room Safety',
+                    description: 'Our children bedroom collections prioritize safety, durability, and fun designs. All products meet strict safety standards while encouraging creativity and comfort.'
+                }
+            };
+
+            const content = categoryContent[category] || {
+                title: 'Product Features',
+                description: 'This product features high-quality materials and expert craftsmanship. Designed to enhance your space with elegant appearance and functional design.'
+            };
+
+            $('#additionalTitle').text(content.title);
+            $('#additionalDescription').html(`<p>${content.description}</p>`);
+        }
+
+        // دالة إنشاء معرض الصور
+        function createImageGallery(category) {
+            const galleryImages = {
+                'Bathroom': [
+                    'images/shop/minimal-bathroom-interior-design-with-wooden-furniture.jpg',
+                    'images/shop/green-sofa-white-living-room-with-blank-table-mockup.jpg',
+                    'images/shop/concept-home-cooking-with-female-chef.jpg'
+                ],
+                'Dining': [
+                    'images/shop/mock-up-poster-modern-dining-room-interior-design-with-white-empty-wall.jpg',
+                    'images/shop/concept-home-cooking-with-female-chef.jpg',
+                    'images/shop/green-sofa-white-living-room-with-blank-table-mockup.jpg'
+                ],
+                'Living Room': [
+                    'images/shop/green-sofa-white-living-room-with-blank-table-mockup.jpg',
+                    'images/shop/mock-up-poster-modern-dining-room-interior-design-with-white-empty-wall.jpg',
+                    'images/shop/childrens-bed-nursery-cot-velvet-childrens-room.jpg'
+                ],
+                'default': [
+                    'images/shop/green-sofa-white-living-room-with-blank-table-mockup.jpg',
+                    'images/shop/concept-home-cooking-with-female-chef.jpg',
+                    'images/shop/childrens-bed-nursery-cot-velvet-childrens-room.jpg'
+                ]
+            };
+
+            const images = galleryImages[category] || galleryImages.default;
+            let html = '';
+
+            images.forEach((imageSrc, index) => {
+                html += `
+                <div class="col-lg-4 col-12">
+                    <div class="shop-thumb">
+                        <div class="shop-image-wrap">
+                            <img src="${imageSrc}" class="shop-image img-fluid" alt="Gallery Image ${index + 1}">
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+
+            $('#productGallery').html(html);
+        }
+
+        // دالة عرض الخطأ
+        function showError(message) {
+            console.log('Showing error:', message);
+            $('#productLoading').hide();
+            $('#productError').show();
+            $('#errorMessage').html(message);
+        }
+        </script>
+    </body>
+</html>
